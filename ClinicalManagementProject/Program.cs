@@ -1,4 +1,5 @@
 using ClinicalManagementProject.Contexts;
+using ClinicalManagementProject.Exceptions;
 using ClinicalManagementProject.Profiles;
 using ClinicalManagementProject.Repositories.Classes;
 using ClinicalManagementProject.Repositories.Interfaces;
@@ -19,7 +20,7 @@ namespace ClinicalManagementProject
             /*
              1] Object creation from controller [Controller activation]
              2] Model binding
-             3] Model validation
+             3] Model validation 
              4] Formatting http response
              */
             builder.Services.AddControllers();
@@ -38,7 +39,6 @@ namespace ClinicalManagementProject
             {
                 options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
             });
-
             builder.Services.AddAutoMapper(config =>
             {
                 config.AddProfile(new MappingProfile());
@@ -46,15 +46,25 @@ namespace ClinicalManagementProject
 
             #region Repositories
             builder.Services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
+
             #endregion
 
             #region Services
+
             builder.Services.AddScoped<IClinicService, ClinicService>();
+            builder.Services.AddScoped<IDoctorService, DoctorService>();
+            builder.Services.AddScoped<IPatientService, PatientService>();
             #endregion
+
+            builder.Services.AddExceptionHandler<GlobalExceptionHandler>().AddProblemDetails();
+            //builder.Services.AddProblemDetails();
 
             var app = builder.Build();
 
             await app.MigrateAndSeedAsync();
+
+            //Middlware : Pass exception to any implementation of IExceptionHandler
+            app.UseExceptionHandler();
 
             // Configure the HTTP request pipeline.
             if (app.Environment.IsDevelopment())

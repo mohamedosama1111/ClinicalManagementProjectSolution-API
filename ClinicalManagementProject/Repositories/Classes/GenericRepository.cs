@@ -2,6 +2,7 @@
 using ClinicalManagementProject.Entities;
 using ClinicalManagementProject.Repositories.Interfaces;
 using Microsoft.EntityFrameworkCore;
+using System.Linq.Expressions;
 
 namespace ClinicalManagementProject.Repositories.Classes
 {
@@ -38,5 +39,8 @@ namespace ClinicalManagementProject.Repositories.Classes
             _set.Update(entity);
             return await _dbContext.SaveChangesAsync(ct);
         }
+
+        public async Task<bool> AnyAsync(Expression<Func<TEntity, bool>> expression, CancellationToken ct = default)
+        => await _set.AnyAsync(expression, ct);
     }
 }

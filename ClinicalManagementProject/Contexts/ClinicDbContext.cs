@@ -1,6 +1,5 @@
 ﻿using ClinicalManagementProject.Entities;
 using Microsoft.EntityFrameworkCore;
-using System.Reflection;
 
 namespace ClinicalManagementProject.Contexts
 {
@@ -9,15 +8,13 @@ namespace ClinicalManagementProject.Contexts
         public ClinicDbContext(DbContextOptions<ClinicDbContext> options) : base(options)
         {
         }
-
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
-            //base.OnModelCreating(modelBuilder);
-            modelBuilder.ApplyConfigurationsFromAssembly(Assembly.GetExecutingAssembly());
+            base.OnModelCreating(modelBuilder);
+            modelBuilder.ApplyConfigurationsFromAssembly(typeof(ClinicDbContext).Assembly);
         }
-
-        #region DbSets
         public DbSet<Clinic> Clinics { get; set; }
-        #endregion
+        public DbSet<Doctor> Doctors { get; set; }
+        public DbSet<Patient> Patients { get; set; }
     }
 }
