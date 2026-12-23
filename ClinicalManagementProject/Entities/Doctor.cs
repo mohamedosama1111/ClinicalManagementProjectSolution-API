@@ -1,13 +1,17 @@
-﻿namespace ClinicalManagementProject.Entities
+﻿using ClinicalManagementProject.Entities.Enums;
+
+namespace ClinicalManagementProject.Entities
 {
     public class Doctor : BaseEntity
     {
         public string FullName { get; set; } = null!;
-        public string Speciality { get; set; } = null!;
+        public string Email { get; set; } = null!;
         public string Phone { get; set; } = null!;
-        public string? Email { get; set; }
+        public DoctorTitle Title { get; set; }
         public int YearsOfExperience { get; set; }
-        public decimal ConsultationFee { get; set; }
-        public bool IsActive { get; set; } = true;
+        public int ClinicId { get; set; }
+        public Clinic Clinic { get; set; } = null!;
+
+        public ICollection<Appointment> Appointments { get; set; } = [];
     }
 }
